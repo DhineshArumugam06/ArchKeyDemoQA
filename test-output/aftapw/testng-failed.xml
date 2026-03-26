@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [aftapw]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="PracticeFormTest(failed)">
+    <classes>
+      <class name="com.aspire.archkey.demo.PracticeFormTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="testPracticeForm"/>
+          <include name="tearDown"/>
+          <include name="createPage"/>
+        </methods>
+      </class> <!-- com.aspire.archkey.demo.PracticeFormTest -->
+    </classes>
+  </test> <!-- PracticeFormTest(failed) -->
+</suite> <!-- Failed suite [aftapw] -->

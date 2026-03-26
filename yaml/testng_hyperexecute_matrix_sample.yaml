@@ -1,0 +1,52 @@
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 150
+testSuiteStep: 150
+
+runson: win
+retryOnFailure: false
+
+maxRetries: 1
+concurrency: 1
+
+env:
+  # PAT: ${{ .secrets.testKey }}
+  CACHE_DIR: .m2
+  TARGET_OS: Windows 11
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - ${CACHE_DIR}
+
+matrix:
+  #tests: ["sf"]
+  classname: ["DemoScript"]
+
+# shell: bash
+
+pre:
+ # install playwright version to be used.
+  - npm install playwright@1.45.0 --save-exact
+  # Download and install packages in the .m2 folder.
+  # Skip execution of the tests in the pre step
+  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+
+#post:
+#  - cat yaml/testng_hyperexecute_matrix_sample.yaml
+
+mergeArtifacts: true
+uploadArtefacts:
+ - name: Test Execution Reports
+   path:
+    - target/surefire-reports/html/**
+
+runtime:
+  language: java
+  version: "17"
+
+testSuites:
+  - mvn test -P TestExecution `-Dtest=$classname `-Dmaven.repo.local=./.m2
+  #`-Dtestngxml=demo/salesforcecloud `-DTest=$tests
+
+jobLabel: [afta, win, demo, matrix]

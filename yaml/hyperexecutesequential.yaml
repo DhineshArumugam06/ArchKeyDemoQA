@@ -1,0 +1,42 @@
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 150
+testSuiteStep: 150
+
+runson: linux
+retryOnFailure: false
+
+maxRetries: 1
+concurrency: 1
+
+tunnel: false
+
+env:
+  # PAT: ${{ .secrets.testKey }}
+  CACHE_DIR: m2_cache_dir
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - $CACHE_DIR
+
+matrix:
+  xmlFile: ["demo/salesforcecloud"]
+
+runtime:
+      language: java
+      version: 17
+      
+pre:
+  - npm install playwright@1.45.0 --save-exact
+  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+  
+testSuites:
+  - mvn test -PTestExecution -Dtestngxml=$xmlFile
+  
+mergeArtifacts: false
+    
+report: false
+    
+jobLabel: [AFTA, DEMO]
+  
